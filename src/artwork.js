@@ -52,7 +52,7 @@ async function getPlatforms(apiKey) {
 function findPlatformId(platforms, deviceId) {
   const aliases = (PLATFORM_ALIASES[deviceId] || []).map(normalize);
   const entry = Object.values(platforms).find(platform =>
-    aliases.includes(normalize(platform.name)) || aliases.includes(normalize(platform.alias))
+    (() => { const name = normalize(platform.name); const alias = normalize(platform.alias); return aliases.some(value => name.includes(value) || alias.includes(value) || value.includes(name) || value.includes(alias)); })()
   );
   return entry?.id || null;
 }
