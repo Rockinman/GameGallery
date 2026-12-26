@@ -14,60 +14,71 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 50% 26%, #30231a 0%, #1c1511 45%, #15110e 100%); }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { color: inherit; }
 .topbar { height: 76px; padding: 0 5.6vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: flex; gap: 12px; align-items: center; color: #e8ddcd; text-decoration: none; letter-spacing: .18em; font-size: 11px; }
 .brand b { color: var(--gold); font-weight: 500; }
 .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid #947b59; color: var(--gold); font-family: "Playfair Display", serif; font-size: 13px; letter-spacing: -.08em; }
-.topbar-center, .text-button, .eyebrow, .room-label, .room-caption, footer, .add-button { font: 10px "DM Mono", monospace; letter-spacing: .15em; }
+.topbar-center, .text-button, .eyebrow, .room-label, .room-caption, footer, .add-system-button, .device-game-count, .device-add-game { font: 10px "DM Mono", monospace; letter-spacing: .15em; }
 .topbar-center { color: #8d8173; display: flex; align-items: center; gap: 9px; }
 .status-dot { width: 6px; height: 6px; border-radius: 100%; background: #8b9a6c; box-shadow: 0 0 9px #8b9a6c; }
 .text-button { background: none; border: 0; color: #c2b5a4; cursor: pointer; }
-main { max-width: 1420px; margin: 0 auto; padding: 40px 7vw 70px; }
-.eyebrow { display: block; color: var(--gold); font-size: 9px; margin: 0 0 15px; }
-h2, p { margin-top: 0; }
-.about-dialog h2 em { color: #c6a574; }
-.gallery-shell { border: 1px solid rgba(217, 190, 151, .17); background: rgba(18, 14, 12, .45); box-shadow: 0 25px 70px #09070670; }
-.gallery-heading { padding: 27px 31px 22px; display: flex; align-items: end; justify-content: space-between; }
-.gallery-heading .eyebrow { margin-bottom: 6px; }
-.gallery-heading h2 { font: 500 22px "Playfair Display", serif; margin: 0; }
-.gallery-controls { display: flex; gap: 9px; }
+main.collection-view { max-width: 1420px; margin: 0 auto; padding: 34px 7vw 60px; }
+.collection-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-bottom: 22px; }
+.collection-label { margin: 0; }
+.gallery-controls { display: flex; align-items: center; gap: 9px; }
 .search-box { width: 205px; height: 35px; border: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #998a78; }
 .search-box span { font-size: 22px; line-height: 1; }
 .search-box input { border: 0; outline: 0; background: none; color: #e8ddcd; width: 100%; font-size: 11px; }
 .search-box input::placeholder { color: #837669; }
-.round-button { width: 35px; height: 35px; border: 1px solid var(--line); background: none; color: #bba78c; cursor: pointer; }
-.room { height: 440px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 48%, #77533433 0%, #38271b20 40%, transparent 70%), linear-gradient(180deg, #251b15 0%, #1d1712 67%, #18120f 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; perspective: 1100px; }
+.round-button { width: 35px; height: 35px; border: 1px solid var(--line); background: none; color: #bba78c; cursor: pointer; flex: 0 0 35px; }
+.add-system-control { display: flex; align-items: center; gap: 6px; }
+.add-system-control select, .add-dialog select { min-width: 180px; height: 35px; border: 1px solid var(--line); background: #211913; color: #d8c7b0; padding: 0 10px; font: 9px "DM Mono", monospace; letter-spacing: .07em; }
+.add-system-control select:focus, .add-dialog select:focus { outline: 1px solid var(--gold); outline-offset: 1px; }
+.add-system-control optgroup { color: #c6a574; background: #211913; }
+.add-system-control option { color: #eee6d9; }
+.add-system-button { height: 35px; padding: 0 11px; border: 1px solid #96764e; background: #a17c50; color: #1b130d; font-size: 8px; cursor: pointer; white-space: nowrap; }
+.add-system-button:hover:not(:disabled) { background: #c6a574; }
+.add-system-button:disabled { cursor: not-allowed; opacity: .45; }
+.device-sections { display: flex; flex-direction: column; gap: 25px; }
+.device-section { overflow: hidden; border: 1px solid rgba(217, 190, 151, .17); background: rgba(18, 14, 12, .45); box-shadow: 0 20px 55px #09070655; }
+.device-heading { min-height: 86px; padding: 16px 25px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.device-heading-main { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.device-mark { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border: 1px solid #967b58; color: #dfc49d; background: linear-gradient(145deg, #59412d, #211812); font: 600 12px "DM Mono", monospace; letter-spacing: -.06em; }
+.device-title-group { min-width: 0; }
+.device-title-group .eyebrow { margin: 0 0 4px; color: #b49368; font-size: 8px; }
+.device-title-group h2 { margin: 0; color: #eee4d6; font: 500 23px/1.1 "Playfair Display", serif; }
+.device-heading-actions { display: flex; align-items: center; gap: 18px; }
+.device-game-count { color: #8e8172; white-space: nowrap; font-size: 8px; }
+.device-add-game { height: 32px; padding: 0 11px; border: 1px solid var(--line); background: transparent; color: #cdb58f; font-size: 8px; cursor: pointer; white-space: nowrap; }
+.device-add-game:hover { border-color: #a17c50; color: #f0d5a8; }
+.eyebrow { display: block; color: var(--gold); font-size: 9px; margin: 0 0 15px; }
+h2, p { margin-top: 0; }
+.about-dialog h2 em { color: #c6a574; }
+.room { height: 310px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 48%, #77533433 0%, #38271b20 40%, transparent 70%), linear-gradient(180deg, #251b15 0%, #1d1712 67%, #18120f 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; perspective: 1100px; }
 .room::before { content: ""; position: absolute; inset: 0; opacity: .2; background-image: repeating-linear-gradient(90deg, transparent 0, transparent 79px, #ac87601a 80px), linear-gradient(0deg, #09070644, transparent 40%); }
-.room-glow { position: absolute; width: 600px; height: 370px; top: 0; background: radial-gradient(ellipse, #d69b5522, transparent 68%); filter: blur(12px); }
-.room-label { position: absolute; top: 25px; left: 30px; color: #897b69; font-size: 8px; }
+.room-glow { position: absolute; width: 600px; height: 270px; top: 0; background: radial-gradient(ellipse, #d69b5522, transparent 68%); filter: blur(12px); }
+.room-label { position: absolute; top: 21px; left: 25px; color: #897b69; font-size: 8px; }
 .room-label span { color: #c09c69; padding: 0 6px; }
-.shelf-unit { z-index: 1; width: min(890px, 82%); height: 255px; position: relative; transform: translateY(16px) rotateX(1deg); }
+.shelf-unit { z-index: 1; width: min(890px, 82%); height: 220px; position: relative; transform: translateY(12px) rotateX(1deg); }
 .shelf-top { position: absolute; height: 15px; top: 0; left: -13px; right: -13px; background: linear-gradient(180deg, #a77a50, #6c482d 48%, #422b1c); border: 1px solid #bd9260; box-shadow: 0 6px 17px #080604aa, inset 0 2px 2px #d9b17a66; }
-.games-row { position: absolute; bottom: 16px; height: 208px; left: 2px; right: 2px; display: flex; align-items: end; justify-content: center; gap: 8px; padding: 0 15px; }
+.games-row { position: absolute; bottom: 16px; height: 174px; left: 2px; right: 2px; display: flex; align-items: end; justify-content: center; gap: 8px; padding: 0 15px; }
 .shelf-board { position: absolute; height: 17px; bottom: 0; left: -20px; right: -20px; background: linear-gradient(180deg, #9a7048 0%, #69452c 40%, #382417 100%); border: 1px solid #a17a50; box-shadow: 0 10px 22px #080605aa, inset 0 2px 2px #d7b17a55; }
 .shelf-shadow { position: absolute; bottom: -25px; left: -15px; right: -15px; height: 18px; background: #080605; filter: blur(11px); opacity: .7; }
-.game-case { --case-color: #6f5942; --case-light: #c7a77c; height: 192px; width: 65px; flex: 1 1 0; max-width: 86px; min-width: 40px; position: relative; border: 0; padding: 0; cursor: pointer; background: transparent; perspective: 500px; transition: transform .24s ease, filter .24s ease; filter: drop-shadow(4px 8px 5px #09070699); }
-.game-case:hover, .game-case:focus-visible { transform: translateY(-15px) rotateY(-5deg); filter: drop-shadow(7px 15px 8px #09070699) brightness(1.13); outline: none; }
-.case-spine { position: absolute; inset: 0 0 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--case-color), #100d0b 30%), var(--case-color) 25%, var(--case-light) 100%); border: 1px solid #d7bd8c66; box-shadow: inset 3px 0 3px #fff2, inset -4px 0 8px #09070655; display: flex; align-items: center; flex-direction: column; justify-content: space-between; padding: 9px 4px 8px; overflow: hidden; }
+.game-case { --case-color: #6f5942; --case-light: #c7a77c; height: 160px; width: 65px; flex: 1 1 0; max-width: 86px; min-width: 40px; position: relative; border: 0; padding: 0; cursor: pointer; background: transparent; perspective: 500px; transition: transform .24s ease, filter .24s ease; filter: drop-shadow(4px 8px 5px #09070699); }
+.game-case:hover, .game-case:focus-visible { transform: translateY(-13px) rotateY(-5deg); filter: drop-shadow(7px 15px 8px #09070699) brightness(1.13); outline: none; }
+.case-spine { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--case-color), #100d0b 30%), var(--case-color) 25%, var(--case-light) 100%); border: 1px solid #d7bd8c66; box-shadow: inset 3px 0 3px #fff2, inset -4px 0 8px #09070655; display: flex; align-items: center; flex-direction: column; justify-content: space-between; padding: 9px 4px 8px; overflow: hidden; }
 .case-spine::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0003, transparent 23%, #fff1 50%, transparent 75%, #0002); pointer-events: none; }
 .case-studio { font: 6px "DM Mono", monospace; color: #fff9; writing-mode: horizontal-tb; white-space: nowrap; transform: scaleX(.8); }
 .case-title { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 135px; overflow: hidden; color: #fff9; text-shadow: 0 1px 2px #0008; font: 600 9px "DM Sans", sans-serif; letter-spacing: .06em; line-height: 1.1; text-align: center; }
 .case-platform { font: 5px "DM Mono", monospace; color: #fff9; white-space: nowrap; }
 .case-cover, .case-reflection { display: none; }
 .games-row.compact { gap: 4px; }
-.games-row.compact .game-case { max-width: 60px; height: 160px; }
-.empty-state { margin: auto; color: #bca98d; font: 13px "DM Sans", sans-serif; }
-.room-caption { position: absolute; bottom: 21px; right: 29px; color: #8c7c68; font-size: 8px; }
+.games-row.compact .game-case { max-width: 60px; height: 138px; }
+.empty-state { margin: auto; color: #bca98d; font: 13px "DM Sans", sans-serif; text-align: center; padding: 0 16px; }
+.room-caption { position: absolute; bottom: 18px; right: 25px; color: #8c7c68; font-size: 8px; }
 .room-caption span { color: #c9a675; }
-.bottom-bar { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
-.bottom-bar p { color: #988979; margin: 0; font-size: 11px; }
-.shelf-pagination { display: flex; gap: 6px; }
-.shelf-pagination span { width: 5px; height: 5px; border-radius: 50%; background: #594a3c; }
-.shelf-pagination .active-page { background: #c49d69; }
-.add-button { height: 34px; padding: 0 14px; border: 1px solid #96764e; background: #a17c50; color: #1b130d; font-size: 8px; font-weight: 500; cursor: pointer; transition: background .2s; }
-.add-button:hover { background: #c6a574; }
 footer { max-width: 1420px; margin: 0 auto; padding: 0 7vw 28px; display: flex; justify-content: space-between; color: #72675b; font-size: 8px; }
 .game-dialog, .add-dialog, .about-dialog { color: #eee6d9; background: #211913; border: 1px solid #8d704c66; box-shadow: 0 30px 100px #000b; }
 .game-dialog { width: min(620px, calc(100% - 32px)); padding: 0; grid-template-columns: 42% 58%; overflow: visible; }
@@ -84,28 +95,39 @@ footer { max-width: 1420px; margin: 0 auto; padding: 0 7vw 28px; display: flex; 
 .add-dialog label { color: #b7a792; font: 10px "DM Mono", monospace; letter-spacing: .04em; display: flex; flex-direction: column; gap: 7px; }
 .add-dialog input { height: 40px; border: 1px solid var(--line); background: #17120f; color: #eee6d9; padding: 0 11px; outline: 0; font: 12px "DM Sans", sans-serif; }
 .add-dialog input:focus { border-color: #a17c50; }
+.add-dialog select { width: 100%; height: 40px; font-size: 11px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .submit-button { height: 42px; border: 0; background: #b18a59; color: #20160f; font: 10px "DM Mono", monospace; letter-spacing: .1em; cursor: pointer; margin-top: 5px; }
 .about-dialog { padding: 43px; }
 .about-dialog h2 { font-size: 37px; margin-bottom: 18px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 ::backdrop { background: #090706c9; backdrop-filter: blur(7px); }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .topbar { height: 62px; padding: 0 20px; }
   .topbar-center { display: none; }
-  main { padding: 28px 18px 48px; }
-  .gallery-heading { padding: 22px 18px 18px; align-items: start; gap: 16px; flex-direction: column; }
-  .gallery-controls, .search-box { width: 100%; }
-  .round-button { flex: 0 0 35px; }
-  .room { height: 340px; }
-  .shelf-unit { width: 82%; height: 205px; }
-  .games-row { height: 165px; gap: 4px; padding: 0 7px; }
-  .game-case { height: 150px; min-width: 22px; }
+  main.collection-view { padding: 25px 18px 42px; }
+  .collection-toolbar { align-items: stretch; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+  .gallery-controls { display: grid; grid-template-columns: minmax(0, 1fr) 35px; gap: 8px; }
+  .search-box { width: 100%; }
+  .add-system-control { grid-column: 1 / -1; width: 100%; }
+  .add-system-control select { flex: 1; min-width: 0; }
+  .device-sections { gap: 18px; }
+  .device-heading { min-height: 76px; padding: 13px 14px; gap: 10px; }
+  .device-heading-main { gap: 10px; }
+  .device-mark { width: 42px; height: 42px; flex-basis: 42px; font-size: 10px; }
+  .device-title-group h2 { font-size: 19px; }
+  .device-heading-actions { gap: 9px; }
+  .device-game-count { display: none; }
+  .device-add-game { padding: 0 8px; font-size: 7px; letter-spacing: .08em; }
+  .room { height: 270px; }
+  .room-label { top: 16px; left: 16px; font-size: 7px; }
+  .shelf-unit { width: 82%; height: 190px; }
+  .games-row { height: 145px; gap: 4px; padding: 0 7px; }
+  .game-case { height: 132px; min-width: 22px; }
   .case-title { font-size: 7px; }
   .case-studio, .case-platform { font-size: 4px; }
-  .bottom-bar { padding: 0 17px; }
-  .bottom-bar p { max-width: 120px; line-height: 1.5; }
-  .shelf-pagination { display: none; }
+  .room-caption { right: 15px; bottom: 14px; font-size: 7px; }
   footer { padding: 0 20px 24px; gap: 12px; flex-wrap: wrap; font-size: 7px; }
   .game-dialog[open] { display: block; }
   .dialog-art { min-height: 180px; }
