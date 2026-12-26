@@ -299,14 +299,9 @@ document.querySelector("#search-artwork").addEventListener("click", async () => 
     artworkStatus.textContent = "Enter a title and select a system first.";
     return;
   }
-  if (!apiKey) {
-    artworkStatus.textContent = "Add your TheGamesDB API key to search.";
-    artworkKeyInput.focus();
-    return;
-  }
-  saveArtworkApiKey(apiKey);
+  if (apiKey) saveArtworkApiKey(apiKey);
   const token = ++artworkSearchToken;
-  artworkStatus.textContent = "Searching TheGamesDB…";
+  artworkStatus.textContent = "Checking local artwork, then online sources…";
   artworkResults.replaceChildren();
   selectedArtwork = null;
   try {
