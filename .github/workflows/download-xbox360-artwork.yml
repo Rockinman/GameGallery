@@ -1,0 +1,35 @@
+name: Download Xbox 360 artwork
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-artwork:
+    name: Download game covers
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Download artwork from TheGamesDB
+        env:
+          THEGAMESDB_API_KEY: ${{ secrets.THEGAMESDB_API_KEY }}
+        run: node scripts/download-xbox360-artwork.js
+
+      - name: Upload artwork and download report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xbox-360-artwork
+          path: public/artwork/xbox-360/
+          if-no-files-found: warn
+          retention-days: 7
