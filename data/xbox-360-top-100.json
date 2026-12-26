@@ -1,0 +1,706 @@
+{
+  "platform": "xbox-360",
+  "selection": "Curated recognizable Xbox 360 releases; not a ranked list.",
+  "games": [
+    {
+      "id": "halo-3",
+      "title": "Halo 3",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "halo-3.jpg"
+    },
+    {
+      "id": "gears-of-war",
+      "title": "Gears of War",
+      "year": 2006,
+      "deviceId": "xbox-360",
+      "file": "gears-of-war.jpg"
+    },
+    {
+      "id": "gears-of-war-2",
+      "title": "Gears of War 2",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "gears-of-war-2.jpg"
+    },
+    {
+      "id": "gears-of-war-3",
+      "title": "Gears of War 3",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "gears-of-war-3.jpg"
+    },
+    {
+      "id": "halo-reach",
+      "title": "Halo: Reach",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "halo-reach.jpg"
+    },
+    {
+      "id": "halo-3-odst",
+      "title": "Halo 3: ODST",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "halo-3-odst.jpg"
+    },
+    {
+      "id": "halo-4",
+      "title": "Halo 4",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "halo-4.jpg"
+    },
+    {
+      "id": "call-of-duty-4-modern-warfare",
+      "title": "Call of Duty 4: Modern Warfare",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "call-of-duty-4-modern-warfare.jpg"
+    },
+    {
+      "id": "call-of-duty-modern-warfare-2",
+      "title": "Call of Duty: Modern Warfare 2",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "call-of-duty-modern-warfare-2.jpg"
+    },
+    {
+      "id": "call-of-duty-black-ops",
+      "title": "Call of Duty: Black Ops",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "call-of-duty-black-ops.jpg"
+    },
+    {
+      "id": "call-of-duty-black-ops-ii",
+      "title": "Call of Duty: Black Ops II",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "call-of-duty-black-ops-ii.jpg"
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "title": "Grand Theft Auto IV",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "grand-theft-auto-iv.jpg"
+    },
+    {
+      "id": "grand-theft-auto-v",
+      "title": "Grand Theft Auto V",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "grand-theft-auto-v.jpg"
+    },
+    {
+      "id": "red-dead-redemption",
+      "title": "Red Dead Redemption",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "red-dead-redemption.jpg"
+    },
+    {
+      "id": "the-elder-scrolls-iv-oblivion",
+      "title": "The Elder Scrolls IV: Oblivion",
+      "year": 2006,
+      "deviceId": "xbox-360",
+      "file": "the-elder-scrolls-iv-oblivion.jpg"
+    },
+    {
+      "id": "the-elder-scrolls-v-skyrim",
+      "title": "The Elder Scrolls V: Skyrim",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "the-elder-scrolls-v-skyrim.jpg"
+    },
+    {
+      "id": "fallout-3",
+      "title": "Fallout 3",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "fallout-3.jpg"
+    },
+    {
+      "id": "fallout-new-vegas",
+      "title": "Fallout: New Vegas",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "fallout-new-vegas.jpg"
+    },
+    {
+      "id": "mass-effect",
+      "title": "Mass Effect",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "mass-effect.jpg"
+    },
+    {
+      "id": "mass-effect-2",
+      "title": "Mass Effect 2",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "mass-effect-2.jpg"
+    },
+    {
+      "id": "mass-effect-3",
+      "title": "Mass Effect 3",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "mass-effect-3.jpg"
+    },
+    {
+      "id": "bioshock",
+      "title": "BioShock",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "bioshock.jpg"
+    },
+    {
+      "id": "bioshock-2",
+      "title": "BioShock 2",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "bioshock-2.jpg"
+    },
+    {
+      "id": "bioshock-infinite",
+      "title": "BioShock Infinite",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "bioshock-infinite.jpg"
+    },
+    {
+      "id": "portal-2",
+      "title": "Portal 2",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "portal-2.jpg"
+    },
+    {
+      "id": "the-orange-box",
+      "title": "The Orange Box",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "the-orange-box.jpg"
+    },
+    {
+      "id": "left-4-dead",
+      "title": "Left 4 Dead",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "left-4-dead.jpg"
+    },
+    {
+      "id": "left-4-dead-2",
+      "title": "Left 4 Dead 2",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "left-4-dead-2.jpg"
+    },
+    {
+      "id": "borderlands",
+      "title": "Borderlands",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "borderlands.jpg"
+    },
+    {
+      "id": "borderlands-2",
+      "title": "Borderlands 2",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "borderlands-2.jpg"
+    },
+    {
+      "id": "assassin-s-creed",
+      "title": "Assassin's Creed",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "assassin-s-creed.jpg"
+    },
+    {
+      "id": "assassin-s-creed-ii",
+      "title": "Assassin's Creed II",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "assassin-s-creed-ii.jpg"
+    },
+    {
+      "id": "assassin-s-creed-brotherhood",
+      "title": "Assassin's Creed: Brotherhood",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "assassin-s-creed-brotherhood.jpg"
+    },
+    {
+      "id": "assassin-s-creed-revelations",
+      "title": "Assassin's Creed: Revelations",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "assassin-s-creed-revelations.jpg"
+    },
+    {
+      "id": "assassin-s-creed-iii",
+      "title": "Assassin's Creed III",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "assassin-s-creed-iii.jpg"
+    },
+    {
+      "id": "assassin-s-creed-iv-black-flag",
+      "title": "Assassin's Creed IV: Black Flag",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "assassin-s-creed-iv-black-flag.jpg"
+    },
+    {
+      "id": "batman-arkham-asylum",
+      "title": "Batman: Arkham Asylum",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "batman-arkham-asylum.jpg"
+    },
+    {
+      "id": "batman-arkham-city",
+      "title": "Batman: Arkham City",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "batman-arkham-city.jpg"
+    },
+    {
+      "id": "batman-arkham-origins",
+      "title": "Batman: Arkham Origins",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "batman-arkham-origins.jpg"
+    },
+    {
+      "id": "dead-space",
+      "title": "Dead Space",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "dead-space.jpg"
+    },
+    {
+      "id": "dead-space-2",
+      "title": "Dead Space 2",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "dead-space-2.jpg"
+    },
+    {
+      "id": "resident-evil-5",
+      "title": "Resident Evil 5",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "resident-evil-5.jpg"
+    },
+    {
+      "id": "resident-evil-6",
+      "title": "Resident Evil 6",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "resident-evil-6.jpg"
+    },
+    {
+      "id": "devil-may-cry-4",
+      "title": "Devil May Cry 4",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "devil-may-cry-4.jpg"
+    },
+    {
+      "id": "dark-souls",
+      "title": "Dark Souls",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "dark-souls.jpg"
+    },
+    {
+      "id": "dark-souls-ii",
+      "title": "Dark Souls II",
+      "year": 2014,
+      "deviceId": "xbox-360",
+      "file": "dark-souls-ii.jpg"
+    },
+    {
+      "id": "dragon-age-origins",
+      "title": "Dragon Age: Origins",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "dragon-age-origins.jpg"
+    },
+    {
+      "id": "dragon-age-ii",
+      "title": "Dragon Age II",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "dragon-age-ii.jpg"
+    },
+    {
+      "id": "fable-ii",
+      "title": "Fable II",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "fable-ii.jpg"
+    },
+    {
+      "id": "fable-iii",
+      "title": "Fable III",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "fable-iii.jpg"
+    },
+    {
+      "id": "forza-motorsport-2",
+      "title": "Forza Motorsport 2",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "forza-motorsport-2.jpg"
+    },
+    {
+      "id": "forza-motorsport-3",
+      "title": "Forza Motorsport 3",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "forza-motorsport-3.jpg"
+    },
+    {
+      "id": "forza-motorsport-4",
+      "title": "Forza Motorsport 4",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "forza-motorsport-4.jpg"
+    },
+    {
+      "id": "forza-horizon",
+      "title": "Forza Horizon",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "forza-horizon.jpg"
+    },
+    {
+      "id": "project-gotham-racing-4",
+      "title": "Project Gotham Racing 4",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "project-gotham-racing-4.jpg"
+    },
+    {
+      "id": "skate",
+      "title": "Skate",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "skate.jpg"
+    },
+    {
+      "id": "skate-2",
+      "title": "Skate 2",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "skate-2.jpg"
+    },
+    {
+      "id": "skate-3",
+      "title": "Skate 3",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "skate-3.jpg"
+    },
+    {
+      "id": "guitar-hero-iii-legends-of-rock",
+      "title": "Guitar Hero III: Legends of Rock",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "guitar-hero-iii-legends-of-rock.jpg"
+    },
+    {
+      "id": "rock-band",
+      "title": "Rock Band",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "rock-band.jpg"
+    },
+    {
+      "id": "rock-band-2",
+      "title": "Rock Band 2",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "rock-band-2.jpg"
+    },
+    {
+      "id": "minecraft-xbox-360-edition",
+      "title": "Minecraft: Xbox 360 Edition",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "minecraft-xbox-360-edition.jpg"
+    },
+    {
+      "id": "l-a-noire",
+      "title": "L.A. Noire",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "l-a-noire.jpg"
+    },
+    {
+      "id": "tomb-raider",
+      "title": "Tomb Raider",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "tomb-raider.jpg"
+    },
+    {
+      "id": "far-cry-2",
+      "title": "Far Cry 2",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "far-cry-2.jpg"
+    },
+    {
+      "id": "far-cry-3",
+      "title": "Far Cry 3",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "far-cry-3.jpg"
+    },
+    {
+      "id": "saints-row-2",
+      "title": "Saints Row 2",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "saints-row-2.jpg"
+    },
+    {
+      "id": "saints-row-the-third",
+      "title": "Saints Row: The Third",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "saints-row-the-third.jpg"
+    },
+    {
+      "id": "crackdown",
+      "title": "Crackdown",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "crackdown.jpg"
+    },
+    {
+      "id": "crackdown-2",
+      "title": "Crackdown 2",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "crackdown-2.jpg"
+    },
+    {
+      "id": "dead-rising",
+      "title": "Dead Rising",
+      "year": 2006,
+      "deviceId": "xbox-360",
+      "file": "dead-rising.jpg"
+    },
+    {
+      "id": "dead-rising-2",
+      "title": "Dead Rising 2",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "dead-rising-2.jpg"
+    },
+    {
+      "id": "alan-wake",
+      "title": "Alan Wake",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "alan-wake.jpg"
+    },
+    {
+      "id": "max-payne-3",
+      "title": "Max Payne 3",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "max-payne-3.jpg"
+    },
+    {
+      "id": "braid",
+      "title": "Braid",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "braid.jpg"
+    },
+    {
+      "id": "limbo",
+      "title": "Limbo",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "limbo.jpg"
+    },
+    {
+      "id": "castle-crashers",
+      "title": "Castle Crashers",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "castle-crashers.jpg"
+    },
+    {
+      "id": "geometry-wars-retro-evolved-2",
+      "title": "Geometry Wars: Retro Evolved 2",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "geometry-wars-retro-evolved-2.jpg"
+    },
+    {
+      "id": "burnout-paradise",
+      "title": "Burnout Paradise",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "burnout-paradise.jpg"
+    },
+    {
+      "id": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "need-for-speed-most-wanted.jpg"
+    },
+    {
+      "id": "need-for-speed-hot-pursuit",
+      "title": "Need for Speed: Hot Pursuit",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "need-for-speed-hot-pursuit.jpg"
+    },
+    {
+      "id": "battlefield-bad-company-2",
+      "title": "Battlefield: Bad Company 2",
+      "year": 2010,
+      "deviceId": "xbox-360",
+      "file": "battlefield-bad-company-2.jpg"
+    },
+    {
+      "id": "battlefield-3",
+      "title": "Battlefield 3",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "battlefield-3.jpg"
+    },
+    {
+      "id": "battlefield-4",
+      "title": "Battlefield 4",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "battlefield-4.jpg"
+    },
+    {
+      "id": "fifa-13",
+      "title": "FIFA 13",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "fifa-13.jpg"
+    },
+    {
+      "id": "wwe-2k14",
+      "title": "WWE 2K14",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "wwe-2k14.jpg"
+    },
+    {
+      "id": "street-fighter-iv",
+      "title": "Street Fighter IV",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "street-fighter-iv.jpg"
+    },
+    {
+      "id": "mortal-kombat",
+      "title": "Mortal Kombat",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "mortal-kombat.jpg"
+    },
+    {
+      "id": "tekken-6",
+      "title": "Tekken 6",
+      "year": 2009,
+      "deviceId": "xbox-360",
+      "file": "tekken-6.jpg"
+    },
+    {
+      "id": "soulcalibur-iv",
+      "title": "Soulcalibur IV",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "soulcalibur-iv.jpg"
+    },
+    {
+      "id": "metal-gear-rising-revengeance",
+      "title": "Metal Gear Rising: Revengeance",
+      "year": 2013,
+      "deviceId": "xbox-360",
+      "file": "metal-gear-rising-revengeance.jpg"
+    },
+    {
+      "id": "metal-gear-solid-v-the-phantom-pain",
+      "title": "Metal Gear Solid V: The Phantom Pain",
+      "year": 2015,
+      "deviceId": "xbox-360",
+      "file": "metal-gear-solid-v-the-phantom-pain.jpg"
+    },
+    {
+      "id": "the-witcher-2-assassins-of-kings",
+      "title": "The Witcher 2: Assassins of Kings",
+      "year": 2011,
+      "deviceId": "xbox-360",
+      "file": "the-witcher-2-assassins-of-kings.jpg"
+    },
+    {
+      "id": "lost-odyssey",
+      "title": "Lost Odyssey",
+      "year": 2007,
+      "deviceId": "xbox-360",
+      "file": "lost-odyssey.jpg"
+    },
+    {
+      "id": "blue-dragon",
+      "title": "Blue Dragon",
+      "year": 2006,
+      "deviceId": "xbox-360",
+      "file": "blue-dragon.jpg"
+    },
+    {
+      "id": "viva-pinata",
+      "title": "Viva Piñata",
+      "year": 2006,
+      "deviceId": "xbox-360",
+      "file": "viva-pinata.jpg"
+    },
+    {
+      "id": "banjo-kazooie-nuts-bolts",
+      "title": "Banjo-Kazooie: Nuts & Bolts",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "banjo-kazooie-nuts-bolts.jpg"
+    },
+    {
+      "id": "prince-of-persia",
+      "title": "Prince of Persia",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "prince-of-persia.jpg"
+    },
+    {
+      "id": "mirror-s-edge",
+      "title": "Mirror's Edge",
+      "year": 2008,
+      "deviceId": "xbox-360",
+      "file": "mirror-s-edge.jpg"
+    },
+    {
+      "id": "dishonored",
+      "title": "Dishonored",
+      "year": 2012,
+      "deviceId": "xbox-360",
+      "file": "dishonored.jpg"
+    }
+  ]
+}
