@@ -62,13 +62,20 @@ npm run security:check
 
 ## Artwork lookup
 
-Game Gallery can search TheGamesDB for front-cover artwork when adding a game. To enable it:
+TheGamesDB does not provide the CORS response headers required for browser-side requests from GitHub Pages. Game Gallery therefore uses a small Cloudflare Worker as a same-origin-policy-compatible API proxy. The Worker stores the TheGamesDB key as a server-side secret; the key is never entered into or saved by the browser app.
 
-1. Create an account at [TheGamesDB](https://thegamesdb.net/).
-2. Request API access from the [TheGamesDB API access forum](https://forums.thegamesdb.net/viewforum.php?f=10) (or use the API access link in the site footer).
-3. Paste the issued API key into the artwork section of the Add Game dialog. The key is stored in this browser's local storage and sent directly to TheGamesDB; it is not a server-side secret and should not be treated as private on a shared device.
+### One-time setup
 
-Artwork URLs and TheGamesDB game identifiers are attached to each newly added game record in the current session. The current prototype still keeps game records in memory and resets them on page refresh. You can also supply a direct image URL if no matching cover is available. API search has not been verified against a live key in this development change.
+1. Create a free Cloudflare account and open **Workers & Pages**.
+2. Create a Worker named `gamegallery-thegamesdb`.
+3. Replace its starter code with [`workers/thegamesdb-proxy.js`](workers/thegamesdb-proxy.js) from this repository and deploy it.
+4. In the Worker settings, add a secret named `THEGAMESDB_API_KEY` containing the API key issued by TheGamesDB.
+5. Copy the Worker URL (for example, `https://gamegallery-thegamesdb.<your-subdomain>.workers.dev`).
+6. In Game Gallery's Add Game dialog, paste that URL into **Cloudflare Worker URL**.
+
+The Worker only accepts the two read-only TheGamesDB endpoints used by the app and allows the published GitHub Pages origin plus local Vite development. If the GitHub Pages site uses a different custom domain, add that exact origin to `ALLOWED_ORIGINS` in the Worker and redeploy.
+
+Artwork URLs and TheGamesDB game identifiers are attached to newly added game records in the current in-memory prototype. The current prototype still resets game records on page refresh. You can also supply a direct image URL if no matching cover is available.
 
 ## Hosting
 
