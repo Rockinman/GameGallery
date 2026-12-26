@@ -17,7 +17,7 @@
     "security:check": "npm run security:audit && npm run security:signatures"
   },
   "dependencies": {
-    "three": "^0.182.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "vite": "^7.3.1"
