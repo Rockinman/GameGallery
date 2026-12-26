@@ -13,7 +13,7 @@ The first visual prototype includes:
 - A detail dialog for each game.
 - A basic add-game interaction.
 
-**Prototype note:** Game additions currently live only in memory and reset on page refresh. Persistent browser storage, real cover artwork, and a fully 3D environment are planned follow-on steps.
+**Storage:** Game records and active systems are saved in IndexedDB and restored automatically on page load. Data is local to the browser and device; clearing browser data can remove it. JSON backup and restore are planned follow-on steps.
 
 ## Development requirements
 
