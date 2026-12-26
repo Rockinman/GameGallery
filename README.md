@@ -44,6 +44,14 @@ npm run preview
 
 The three-day release-age window reduces exposure to newly published malicious packages. It is not a guarantee that a package is safe: a compromised package can remain malicious beyond three days, and known-vulnerability auditing and signature checks cover different risks.
 
+**Emergency security fix:** npm's install-time age limit also applies to freshly published security fixes. After reviewing the package and its release, a maintainer can override the limit for one install only:
+
+```bash
+NPM_CONFIG_MIN_RELEASE_AGE=0 npm ci --no-fund
+```
+
+Do not save this override in `.npmrc` or the workflow. The normal three-day rule remains active for subsequent installs.
+
 Useful commands:
 
 ```bash
