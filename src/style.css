@@ -134,3 +134,28 @@ footer { max-width: 1420px; margin: 0 auto; padding: 0 7vw 28px; display: flex; 
   .dialog-content { padding: 25px; }
   .add-dialog, .about-dialog { padding: 32px 24px; }
 }
+
+/* Artwork search and selection */
+.artwork-lookup { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line); background: #17120f88; }
+.artwork-lookup-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.artwork-lookup-heading .eyebrow { margin: 0 0 4px; font-size: 8px; }
+.artwork-lookup-heading h3 { margin: 0; font: 500 17px "Playfair Display", serif; color: #eee4d6; }
+.artwork-lookup-heading a { color: #c6a574; font: 8px "DM Mono", monospace; text-decoration: none; white-space: nowrap; }
+.artwork-lookup label { gap: 6px; }
+.artwork-lookup input { height: 36px; }
+.artwork-help { margin: -4px 0 0; color: #817466; font-size: 10px; line-height: 1.5; }
+.artwork-search-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.artwork-search-button { min-height: 36px; padding: 0 13px; border: 1px solid #96764e; background: #a17c50; color: #1b130d; font: 9px "DM Mono", monospace; letter-spacing: .08em; cursor: pointer; }
+#artwork-status { color: #9e907f; font: 10px "DM Sans", sans-serif; }
+.artwork-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; max-height: 330px; overflow-y: auto; }
+.artwork-choice { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 7px; border: 1px solid var(--line); background: #211913; color: #cbbba5; cursor: pointer; text-align: left; }
+.artwork-choice img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: #100d0b; }
+.artwork-choice span { font: 9px "DM Sans", sans-serif; line-height: 1.4; }
+.artwork-choice:hover, .artwork-choice.selected { border-color: #c6a574; background: #493522; }
+.artwork-choice.selected { box-shadow: inset 0 0 0 1px #c6a574; }
+.case-spine { background-image: linear-gradient(90deg, #100d0b55, #100d0b22 45%, #100d0b44), var(--cover-image, none), linear-gradient(90deg, color-mix(in srgb, var(--case-color), #100d0b 30%), var(--case-color) 25%, var(--case-light) 100%); background-size: cover; background-position: center; }
+.dialog-art { background-repeat: no-repeat; }
+@media (max-width: 520px) {
+  .artwork-lookup { padding: 12px; }
+  .artwork-lookup-heading { align-items: flex-start; flex-direction: column; }
+}
