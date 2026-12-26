@@ -15,25 +15,46 @@ The first visual prototype includes:
 
 **Prototype note:** Game additions currently live only in memory and reset on page refresh. Persistent browser storage, real cover artwork, and a fully 3D environment are planned follow-on steps.
 
-## Run locally (optional for contributors)
+## Development requirements
 
-Requires Node.js 20.19+ or 22.12+.
+- Node.js 26 LTS.
+- npm 12.2.3 (pinned in CI and declared in `package.json`).
+
+Install dependencies and start the local development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create a production build:
+Create and preview a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
+## Dependency security
+
+- Commit `package-lock.json`; CI uses `npm ci` so installs match the reviewed lockfile.
+- `.npmrc` sets `min-release-age=3`, so npm rejects package versions published less than three days ago when resolving dependencies.
+- Dependabot version updates use a matching three-day cooldown. Dependabot security updates are not delayed by its cooldown setting.
+- CI runs `npm audit --audit-level=high` and `npm audit signatures` before building.
+- Direct dependencies are saved with exact versions when new dependencies are added.
+
+The three-day release-age window reduces exposure to newly published malicious packages. It is not a guarantee that a package is safe: a compromised package can remain malicious beyond three days, and known-vulnerability auditing and signature checks cover different risks.
+
+Useful commands:
+
+```bash
+npm run security:audit
+npm run security:signatures
+npm run security:check
+```
+
 ## Hosting
 
-The app is designed for static hosting. GitHub Pages deployment workflow is included; enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository to publish it.
+The app is designed for static hosting. GitHub Pages deployment is configured through GitHub Actions. Pull requests run the same install, security, and build checks but do not deploy.
 
 ## Roadmap
 

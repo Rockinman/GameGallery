@@ -19,6 +19,17 @@ The catalogue must not depend on Three.js. The gallery consumes catalogue data a
 
 Use IndexedDB for persistent records and locally managed artwork. Provide JSON import/export for portability and backup. Browser storage is local to that browser profile and is not cross-device sync.
 
+## Dependency management and supply-chain controls
+
+- Keep `package-lock.json` committed and use `npm ci` in CI.
+- Pin the npm CLI version used in CI through `packageManager` and the workflow.
+- `.npmrc` enforces a three-day npm `min-release-age` window.
+- Dependabot uses a three-day cooldown for npm version-update pull requests. Its cooldown does not delay security update pull requests.
+- CI checks known vulnerabilities with `npm audit --audit-level=high` and validates npm registry signatures/provenance with `npm audit signatures`.
+- Keep npm audit and signature checks in the pull-request build so dependency updates are evaluated before merge.
+
+A release-age delay is a risk-reduction measure, not proof that a package is benign. Keep dependency review, security alerts, and lockfile integrity checks enabled.
+
 ## Rendering
 
 Start with a polished, fixed-camera gallery. Introduce free camera movement only after shelf layout and case interactions feel good. Evaluate Three.js for 3D objects where it materially improves the experience; use standard DOM elements for menus and details.
