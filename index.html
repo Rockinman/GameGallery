@@ -59,7 +59,18 @@
           <p class="eyebrow">GROW YOUR COLLECTION</p>
           <h2>Add a game</h2>
           <label>System<select name="deviceId" id="game-device" required></select></label>
-          <label>Game title<input name="title" required maxlength="70" placeholder="e.g. Metroid Prime" /></label>
+          <label>Game title<input name="title" id="game-title" required maxlength="70" placeholder="e.g. Metroid Prime" /></label>
+          <section class="artwork-lookup" aria-labelledby="artwork-heading">
+            <div class="artwork-lookup-heading">
+              <div><p class="eyebrow">COVER ARTWORK</p><h3 id="artwork-heading">Find the original box art</h3></div>
+              <a href="https://thegamesdb.net/" target="_blank" rel="noreferrer">THEGAMESDB ↗</a>
+            </div>
+            <label>THEGAMESDB API KEY<input id="artwork-api-key" type="password" autocomplete="off" placeholder="Paste your API key" /></label>
+            <p class="artwork-help">Your key is saved only in this browser. It is sent directly to TheGamesDB when you search.</p>
+            <div class="artwork-search-row"><button class="artwork-search-button" id="search-artwork" type="button">SEARCH COVER ART</button><span id="artwork-status" role="status">Select a system and enter a title.</span></div>
+            <div class="artwork-results" id="artwork-results" aria-live="polite"></div>
+            <label>OR USE AN IMAGE URL<input id="manual-artwork-url" type="url" placeholder="https://example.com/cover.jpg" /></label>
+          </section>
           <div class="form-row">
             <label>Release year<input name="year" type="number" min="1970" max="2035" placeholder="2002" /></label>
             <label>Genre<input name="genre" placeholder="Adventure" /></label>
