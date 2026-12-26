@@ -27,7 +27,6 @@ let selectedGame = null;
 let compactView = false;
 
 const shelf = document.querySelector("#games-row");
-const gameCount = document.querySelector("#game-count");
 const search = document.querySelector("#search");
 const gameDialog = document.querySelector("#game-dialog");
 const addDialog = document.querySelector("#add-dialog");
@@ -56,7 +55,6 @@ function render(filter = "") {
   const filtered = games.filter(game => game.title.toLowerCase().includes(filter.toLowerCase()));
   shelf.replaceChildren(...filtered.map(makeCase));
   shelf.classList.toggle("compact", compactView);
-  gameCount.textContent = String(games.length).padStart(2, "0");
   if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
