@@ -1,7 +1,8 @@
 version: 2
 
 updates:
-  # Keep application dependencies current.
+  # Dependabot cooldown delays version updates; urgent security updates
+  # are not delayed by this setting.
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -9,6 +10,8 @@ updates:
       day: monday
       time: "08:00"
       timezone: "America/Chicago"
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 10
     labels:
       - dependencies
