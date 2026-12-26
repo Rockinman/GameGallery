@@ -1,4 +1,5 @@
 import "./style.css";
+import { getArtworkApiKey, saveArtworkApiKey, searchGameArtwork } from "./artwork.js";
 
 const colors = [
   ["#a85f43", "#e4b17e"], ["#345c70", "#9cb9bd"], ["#6d526f", "#d4a5b8"],
@@ -93,6 +94,14 @@ const addDeviceButton = document.querySelector("#add-device");
 const gameDialog = document.querySelector("#game-dialog");
 const addDialog = document.querySelector("#add-dialog");
 const gameDevicePicker = document.querySelector("#game-device");
+const artworkKeyInput = document.querySelector("#artwork-api-key");
+const artworkResults = document.querySelector("#artwork-results");
+const artworkStatus = document.querySelector("#artwork-status");
+const artworkTitleInput = document.querySelector("#game-title");
+const manualArtworkInput = document.querySelector("#manual-artwork-url");
+let selectedArtwork = null;
+let artworkSearchToken = 0;
+artworkKeyInput.value = getArtworkApiKey();
 
 function getDevice(id) {
   return activeDevices.find(device => device.id === id);
@@ -133,6 +142,7 @@ function makeCase(game, index) {
   article.style.setProperty("--case-color", base);
   article.style.setProperty("--case-light", highlight);
   article.style.setProperty("--case-index", index);
+  if (game.coverUrl) article.style.setProperty("--cover-image", 'url("' + game.coverUrl + '")');
   article.setAttribute("aria-label", `View ${game.title}`);
   article.innerHTML = `
     <span class="case-spine"><span class="case-studio">GAME GALLERY</span><span class="case-title"></span><span class="case-platform"></span></span>
@@ -237,12 +247,20 @@ function openGame(game) {
   const art = document.querySelector("#dialog-art");
   art.style.setProperty("--case-color", game.colors?.[0] || colors[0][0]);
   art.style.setProperty("--case-light", game.colors?.[1] || colors[0][1]);
+  art.style.backgroundImage = game.coverUrl ? 'linear-gradient(180deg, #120d0866, #120d0888), url("' + game.coverUrl + '")' : "";
+  art.style.backgroundSize = "cover";
+  art.style.backgroundPosition = "center";
   art.textContent = game.short || game.title.toUpperCase();
   gameDialog.showModal();
 }
 
 function openAddDialog(deviceId) {
   renderGameDevicePicker(deviceId);
+  selectedArtwork = null;
+  artworkResults.replaceChildren();
+  artworkStatus.textContent = "Select a system and enter a title.";
+  manualArtworkInput.value = "";
+  artworkTitleInput.value = "";
   addDialog.showModal();
 }
 
@@ -269,6 +287,74 @@ document.querySelector("#close-add").addEventListener("click", () => addDialog.c
 document.querySelector("#about-button").addEventListener("click", () => document.querySelector("#about-dialog").showModal());
 document.querySelector("#close-about").addEventListener("click", () => document.querySelector("#about-dialog").close());
 
+artworkKeyInput.addEventListener("change", () => saveArtworkApiKey(artworkKeyInput.value));
+
+document.querySelector("#search-artwork").addEventListener("click", async () => {
+  const title = artworkTitleInput.value.trim();
+  const deviceId = gameDevicePicker.value;
+  const apiKey = artworkKeyInput.value.trim();
+  if (!title || !deviceId) {
+    artworkStatus.textContent = "Enter a title and select a system first.";
+    return;
+  }
+  if (!apiKey) {
+    artworkStatus.textContent = "Add your TheGamesDB API key to search.";
+    artworkKeyInput.focus();
+    return;
+  }
+  saveArtworkApiKey(apiKey);
+  const token = ++artworkSearchToken;
+  artworkStatus.textContent = "Searching TheGamesDB…";
+  artworkResults.replaceChildren();
+  selectedArtwork = null;
+  try {
+    const results = await searchGameArtwork({ title, deviceId, apiKey });
+    if (token !== artworkSearchToken) return;
+    if (!results.length) {
+      artworkStatus.textContent = "No front covers found. Try another title or paste an image URL below.";
+      return;
+    }
+    artworkStatus.textContent = results.length + " cover option" + (results.length === 1 ? "" : "s") + " found. Select one to use.";
+    for (const result of results) {
+      const choice = document.createElement("button");
+      choice.type = "button";
+      choice.className = "artwork-choice";
+      choice.setAttribute("aria-pressed", "false");
+      const image = document.createElement("img");
+      image.src = result.url;
+      image.alt = result.title + " box art — " + result.region;
+      image.loading = "lazy";
+      const caption = document.createElement("span");
+      caption.textContent = result.region + " · " + result.title;
+      choice.append(image, caption);
+      choice.addEventListener("click", () => {
+        selectedArtwork = result;
+        manualArtworkInput.value = "";
+        artworkResults.querySelectorAll(".artwork-choice").forEach(item => {
+          item.classList.remove("selected");
+          item.setAttribute("aria-pressed", "false");
+        });
+        choice.classList.add("selected");
+        choice.setAttribute("aria-pressed", "true");
+      });
+      artworkResults.append(choice);
+    }
+  } catch (error) {
+    if (token !== artworkSearchToken) return;
+    artworkStatus.textContent = error.message || "Artwork search failed. Check your API key and try again.";
+  }
+});
+
+manualArtworkInput.addEventListener("input", () => {
+  if (manualArtworkInput.value.trim()) {
+    selectedArtwork = null;
+    artworkResults.querySelectorAll(".artwork-choice").forEach(item => {
+      item.classList.remove("selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+  }
+});
+
 document.querySelector("#add-form").addEventListener("submit", event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
@@ -286,7 +372,10 @@ document.querySelector("#add-form").addEventListener("submit", event => {
     year: String(form.get("year") || ""),
     genre: String(form.get("genre") || ""),
     description: "A new addition to your personal game gallery.",
-    colors: colors[games.length % colors.length]
+    colors: colors[games.length % colors.length],
+    coverUrl: selectedArtwork?.url || manualArtworkInput.value.trim() || "",
+    artworkSource: selectedArtwork?.source || (manualArtworkInput.value.trim() ? "manual" : ""),
+    artworkGameId: selectedArtwork?.sourceGameId || null
   });
 
   event.currentTarget.reset();
