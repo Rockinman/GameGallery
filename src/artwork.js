@@ -11,8 +11,8 @@ export function saveArtworkApiKey(value) {
 function normalize(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
 const PLATFORM_ALIASES = {
-  "xbox": ["xbox"], "xbox-360": ["xbox 360", "xbox360"],
-  "xbox-one": ["xbox one", "xboxone"], "xbox-series": ["xbox series x", "xbox series x|s", "xbox series"],
+  "xbox": ["xbox", "microsoft xbox"], "xbox-360": ["xbox 360", "xbox360", "microsoft xbox 360"],
+  "xbox-one": ["xbox one", "xboxone", "microsoft xbox one"], "xbox-series": ["xbox series x", "xbox series x|s", "xbox series"],
   "gamecube": ["nintendo gamecube", "gamecube"], "nes": ["nintendo entertainment system", "nes"],
   "snes": ["super nintendo entertainment system", "super nintendo", "snes"], "n64": ["nintendo 64", "n64"],
   "wii": ["nintendo wii", "wii"], "wii-u": ["nintendo wii u", "wii u"],
@@ -52,7 +52,7 @@ async function getPlatforms(apiKey) {
 function findPlatformId(platforms, deviceId) {
   const aliases = (PLATFORM_ALIASES[deviceId] || []).map(normalize);
   const entry = Object.values(platforms).find(platform =>
-    (() => { const name = normalize(platform.name); const alias = normalize(platform.alias); return aliases.some(value => name.includes(value) || alias.includes(value) || value.includes(name) || value.includes(alias)); })()
+    aliases.includes(normalize(platform.name)) || aliases.includes(normalize(platform.alias))
   );
   return entry?.id || null;
 }
