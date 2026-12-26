@@ -20,20 +20,14 @@ button { color: inherit; }
 .brand { display: flex; gap: 12px; align-items: center; color: #e8ddcd; text-decoration: none; letter-spacing: .18em; font-size: 11px; }
 .brand b { color: var(--gold); font-weight: 500; }
 .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid #947b59; color: var(--gold); font-family: "Playfair Display", serif; font-size: 13px; letter-spacing: -.08em; }
-.topbar-center, .text-button, .eyebrow, .count-label, .room-label, .room-caption, footer, .add-button { font: 10px "DM Mono", monospace; letter-spacing: .15em; }
+.topbar-center, .text-button, .eyebrow, .room-label, .room-caption, footer, .add-button { font: 10px "DM Mono", monospace; letter-spacing: .15em; }
 .topbar-center { color: #8d8173; display: flex; align-items: center; gap: 9px; }
 .status-dot { width: 6px; height: 6px; border-radius: 100%; background: #8b9a6c; box-shadow: 0 0 9px #8b9a6c; }
 .text-button { background: none; border: 0; color: #c2b5a4; cursor: pointer; }
-main { max-width: 1420px; margin: 0 auto; padding: 66px 7vw 70px; }
-.intro { display: flex; align-items: end; justify-content: space-between; margin-bottom: 58px; }
+main { max-width: 1420px; margin: 0 auto; padding: 40px 7vw 70px; }
 .eyebrow { display: block; color: var(--gold); font-size: 9px; margin: 0 0 15px; }
-h1, h2, p { margin-top: 0; }
-h1 { font: 500 clamp(38px, 5vw, 65px)/1.06 "Playfair Display", serif; letter-spacing: -.035em; margin: 0; color: #eee4d6; }
-h1 em, .about-dialog h2 em { color: #c6a574; }
-.intro-copy { color: #a99b8a; font-size: 13px; line-height: 1.8; max-width: 410px; margin: 18px 0 0; }
-.collection-count { display: flex; flex-direction: column; align-items: end; padding-bottom: 6px; }
-.count-number { font: 500 38px "Playfair Display", serif; color: #ddc7a5; }
-.count-label { color: #86796b; font-size: 8px; margin-top: 3px; }
+h2, p { margin-top: 0; }
+.about-dialog h2 em { color: #c6a574; }
 .gallery-shell { border: 1px solid rgba(217, 190, 151, .17); background: rgba(18, 14, 12, .45); box-shadow: 0 25px 70px #09070670; }
 .gallery-heading { padding: 27px 31px 22px; display: flex; align-items: end; justify-content: space-between; }
 .gallery-heading .eyebrow { margin-bottom: 6px; }
@@ -99,10 +93,7 @@ footer { max-width: 1420px; margin: 0 auto; padding: 0 7vw 28px; display: flex; 
 @media (max-width: 700px) {
   .topbar { height: 62px; padding: 0 20px; }
   .topbar-center { display: none; }
-  main { padding: 44px 18px 48px; }
-  .intro { margin-bottom: 35px; }
-  .intro-copy { max-width: 270px; font-size: 12px; }
-  .collection-count { display: none; }
+  main { padding: 28px 18px 48px; }
   .gallery-heading { padding: 22px 18px 18px; align-items: start; gap: 16px; flex-direction: column; }
   .gallery-controls, .search-box { width: 100%; }
   .round-button { flex: 0 0 35px; }
