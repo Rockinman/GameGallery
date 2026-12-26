@@ -18,46 +18,32 @@
         <button class="text-button" id="about-button">ABOUT</button>
       </header>
 
-      <main>
-        <section class="gallery-shell" aria-label="Your game gallery">
-          <div class="gallery-heading">
-            <div>
-              <span class="eyebrow">THE COLLECTION</span>
-              <h2>Featured shelf</h2>
-            </div>
-            <div class="gallery-controls">
-              <label class="search-box">
-                <span aria-hidden="true">⌕</span>
-                <input id="search" type="search" placeholder="Find a game..." autocomplete="off" />
-              </label>
-              <button class="round-button" id="view-button" title="Toggle gallery view" aria-label="Toggle gallery view">▤</button>
+      <main class="collection-view">
+        <div class="collection-toolbar">
+          <p class="eyebrow collection-label">YOUR SYSTEMS</p>
+          <div class="gallery-controls">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Find a game..." autocomplete="off" />
+            </label>
+            <button class="round-button" id="view-button" type="button" title="Toggle compact cases" aria-label="Toggle compact cases">▤</button>
+            <div class="add-system-control">
+              <label class="visually-hidden" for="device-picker">Choose a system to add</label>
+              <select id="device-picker" aria-label="Choose a system to add">
+                <option value="">ADD A SYSTEM...</option>
+              </select>
+              <button class="add-system-button" id="add-device" type="button" disabled>＋ ADD</button>
             </div>
           </div>
+        </div>
 
-          <div class="room">
-            <div class="room-glow"></div>
-            <div class="room-label">THE LIBRARY <span>•</span> EST. 2026</div>
-            <div class="shelf-unit" id="shelf">
-              <div class="shelf-top"></div>
-              <div class="games-row" id="games-row" aria-live="polite"></div>
-              <div class="shelf-board"></div>
-              <div class="shelf-shadow"></div>
-            </div>
-            <div class="room-caption"><span>01</span> — THE GAMES WE KEEP</div>
-          </div>
-
-          <div class="bottom-bar">
-            <p>Select a case to take a closer look.</p>
-            <div class="shelf-pagination"><span class="active-page"></span><span></span><span></span></div>
-            <button class="add-button" id="add-game">＋ ADD A GAME</button>
-          </div>
-        </section>
+        <div class="device-sections" id="device-sections" aria-live="polite"></div>
       </main>
 
       <footer><span>GAME GALLERY</span><span>BUILT FOR THE LOVE OF PLAY.</span><span>LOCAL COLLECTION · YOURS ALONE</span></footer>
 
       <dialog id="game-dialog" class="game-dialog">
-        <button class="dialog-close" id="close-dialog" aria-label="Close">×</button>
+        <button class="dialog-close" id="close-dialog" type="button" aria-label="Close">×</button>
         <div class="dialog-art" id="dialog-art"></div>
         <div class="dialog-content">
           <p class="eyebrow" id="dialog-platform"></p>
@@ -69,21 +55,21 @@
 
       <dialog id="add-dialog" class="add-dialog">
         <form method="dialog" id="add-form">
-          <button class="dialog-close" type="button" id="close-add" aria-label="Close">×</button>
+          <button class="dialog-close" id="close-add" type="button" aria-label="Close">×</button>
           <p class="eyebrow">GROW YOUR COLLECTION</p>
           <h2>Add a game</h2>
-          <label>Game title<input name="title" required maxlength="70" placeholder="e.g. Journey" /></label>
+          <label>System<select name="deviceId" id="game-device" required></select></label>
+          <label>Game title<input name="title" required maxlength="70" placeholder="e.g. Metroid Prime" /></label>
           <div class="form-row">
-            <label>Platform<input name="platform" placeholder="PlayStation 5" /></label>
-            <label>Release year<input name="year" type="number" min="1970" max="2035" placeholder="2024" /></label>
+            <label>Release year<input name="year" type="number" min="1970" max="2035" placeholder="2002" /></label>
+            <label>Genre<input name="genre" placeholder="Adventure" /></label>
           </div>
-          <label>Genre<input name="genre" placeholder="Adventure" /></label>
-          <button class="submit-button" type="submit">ADD TO THE GALLERY</button>
+          <button class="submit-button" type="submit">ADD TO THIS SHELF</button>
         </form>
       </dialog>
 
       <dialog id="about-dialog" class="about-dialog">
-        <button class="dialog-close" id="close-about" aria-label="Close">×</button>
+        <button class="dialog-close" id="close-about" type="button" aria-label="Close">×</button>
         <p class="eyebrow">ABOUT THE PROJECT</p>
         <h2>A home for your<br /><em>game collection.</em></h2>
         <p>Game Gallery is a personal, browser-based space for displaying and exploring the games you own and love. This is an early visual prototype; your collection tools are coming next.</p>

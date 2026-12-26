@@ -7,29 +7,123 @@ const colors = [
   ["#52617c", "#a9b7cd"], ["#8b6655", "#d6b09a"], ["#66784f", "#b9c48b"]
 ];
 
-const initialGames = [
-  { id: 1, title: "The Legend of Zelda: Tears of the Kingdom", short: "TEARS OF THE KINGDOM", platform: "NINTENDO SWITCH", year: "2023", genre: "Adventure", description: "An expansive journey through the skies and lands of Hyrule.", colors: colors[0] },
-  { id: 2, title: "Red Dead Redemption 2", short: "RED DEAD REDEMPTION II", platform: "PLAYSTATION 4", year: "2018", genre: "Action Adventure", description: "A sweeping western epic about an outlaw gang and the end of an era.", colors: colors[1] },
-  { id: 3, title: "Hades", short: "HADES", platform: "PC", year: "2020", genre: "Roguelike", description: "Fight your way out of the Underworld in this fast-paced mythic adventure.", colors: colors[2] },
-  { id: 4, title: "Hollow Knight", short: "HOLLOW KNIGHT", platform: "PC", year: "2017", genre: "Metroidvania", description: "Explore a beautifully haunting, interconnected underground kingdom.", colors: colors[3] },
-  { id: 5, title: "Elden Ring", short: "ELDEN RING", platform: "PLAYSTATION 5", year: "2022", genre: "Action RPG", description: "Discover the mysteries of the Lands Between in a vast fantasy world.", colors: colors[4] },
-  { id: 6, title: "The Last of Us Part II", short: "THE LAST OF US PART II", platform: "PLAYSTATION 4", year: "2020", genre: "Action Adventure", description: "A story of survival, loss, and the consequences of violence.", colors: colors[5] },
-  { id: 7, title: "Stardew Valley", short: "STARDEW VALLEY", platform: "PC", year: "2016", genre: "Simulation", description: "Build a new life, one season at a time, in a little country town.", colors: colors[6] },
-  { id: 8, title: "Metroid Dread", short: "METROID DREAD", platform: "NINTENDO SWITCH", year: "2021", genre: "Action", description: "Samus faces an unstoppable threat on a mysterious alien planet.", colors: colors[7] },
-  { id: 9, title: "Ghost of Tsushima", short: "GHOST OF TSUSHIMA", platform: "PLAYSTATION 4", year: "2020", genre: "Action Adventure", description: "Become the Ghost and defend Tsushima in a beautiful open world.", colors: colors[8] },
-  { id: 10, title: "Disco Elysium", short: "DISCO ELYSIUM", platform: "PC", year: "2019", genre: "RPG", description: "A detective RPG where your mind is your greatest tool.", colors: colors[9] },
-  { id: 11, title: "Celeste", short: "CELESTE", platform: "NINTENDO SWITCH", year: "2018", genre: "Platformer", description: "Help Madeline climb a mountain and face her inner struggles.", colors: colors[10] },
-  { id: 12, title: "Control", short: "CONTROL", platform: "PC", year: "2019", genre: "Action Adventure", description: "Explore a shifting, mysterious government building in this supernatural thriller.", colors: colors[11] }
+const deviceGroups = [
+  {
+    manufacturer: "XBOX",
+    devices: [
+      { id: "xbox", name: "Xbox", badge: "X", shelfName: "ORIGINAL XBOX" },
+      { id: "xbox-one", name: "Xbox One", badge: "ONE", shelfName: "XBOX ONE" },
+      { id: "xbox-series", name: "Xbox Series X|S", badge: "XS", shelfName: "XBOX SERIES X|S" }
+    ]
+  },
+  {
+    manufacturer: "NINTENDO",
+    devices: [
+      { id: "nes", name: "Nintendo Entertainment System", badge: "NES", shelfName: "NINTENDO ENTERTAINMENT SYSTEM" },
+      { id: "snes", name: "Super Nintendo", badge: "SNES", shelfName: "SUPER NINTENDO" },
+      { id: "n64", name: "Nintendo 64", badge: "N64", shelfName: "NINTENDO 64" },
+      { id: "gamecube", name: "Nintendo GameCube", badge: "GC", shelfName: "NINTENDO GAMECUBE" },
+      { id: "wii", name: "Nintendo Wii", badge: "WII", shelfName: "NINTENDO WII" },
+      { id: "wii-u", name: "Nintendo Wii U", badge: "WII U", shelfName: "NINTENDO WII U" },
+      { id: "switch", name: "Nintendo Switch", badge: "SW", shelfName: "NINTENDO SWITCH" },
+      { id: "switch-2", name: "Nintendo Switch 2", badge: "S2", shelfName: "NINTENDO SWITCH 2" },
+      { id: "game-boy", name: "Game Boy", badge: "GB", shelfName: "GAME BOY" },
+      { id: "game-boy-color", name: "Game Boy Color", badge: "GBC", shelfName: "GAME BOY COLOR" },
+      { id: "game-boy-advance", name: "Game Boy Advance", badge: "GBA", shelfName: "GAME BOY ADVANCE" },
+      { id: "ds", name: "Nintendo DS", badge: "DS", shelfName: "NINTENDO DS" },
+      { id: "3ds", name: "Nintendo 3DS", badge: "3DS", shelfName: "NINTENDO 3DS" }
+    ]
+  },
+  {
+    manufacturer: "PLAYSTATION",
+    devices: [
+      { id: "playstation", name: "PlayStation", badge: "PS", shelfName: "PLAYSTATION" },
+      { id: "ps2", name: "PlayStation 2", badge: "PS2", shelfName: "PLAYSTATION 2" },
+      { id: "ps3", name: "PlayStation 3", badge: "PS3", shelfName: "PLAYSTATION 3" },
+      { id: "ps4", name: "PlayStation 4", badge: "PS4", shelfName: "PLAYSTATION 4" },
+      { id: "ps5", name: "PlayStation 5", badge: "PS5", shelfName: "PLAYSTATION 5" },
+      { id: "psp", name: "PlayStation Portable", badge: "PSP", shelfName: "PLAYSTATION PORTABLE" },
+      { id: "vita", name: "PlayStation Vita", badge: "VITA", shelfName: "PLAYSTATION VITA" }
+    ]
+  }
 ];
 
-let games = [...initialGames];
-let selectedGame = null;
+const deviceCatalogue = new Map(
+  deviceGroups.flatMap(group => group.devices.map(device => [device.id, { ...device, manufacturer: group.manufacturer }]))
+);
+
+let activeDevices = ["gamecube", "xbox-360"].map(id => {
+  if (id === "xbox-360") {
+    return { id, name: "Xbox 360", badge: "360", shelfName: "XBOX 360", manufacturer: "XBOX" };
+  }
+  return deviceCatalogue.get(id);
+});
+
+let games = [
+  {
+    id: 1,
+    title: "Super Smash Bros. Melee",
+    short: "SMASH BROS. MELEE",
+    deviceId: "gamecube",
+    platform: "NINTENDO GAMECUBE",
+    year: "2001",
+    genre: "Fighting",
+    description: "Nintendo's fast-paced platform fighter, bringing familiar characters together for an iconic GameCube multiplayer experience.",
+    colors: ["#574b80", "#c6b5dc"]
+  },
+  {
+    id: 2,
+    title: "Halo 3",
+    short: "HALO 3",
+    deviceId: "xbox-360",
+    platform: "XBOX 360",
+    year: "2007",
+    genre: "First-person shooter",
+    description: "The conclusion to the original Halo trilogy, following the Master Chief's fight to finish the war against the Covenant.",
+    colors: ["#4d6554", "#b6c6a0"]
+  }
+];
+
 let compactView = false;
 
-const shelf = document.querySelector("#games-row");
+const sectionsContainer = document.querySelector("#device-sections");
 const search = document.querySelector("#search");
+const devicePicker = document.querySelector("#device-picker");
+const addDeviceButton = document.querySelector("#add-device");
 const gameDialog = document.querySelector("#game-dialog");
 const addDialog = document.querySelector("#add-dialog");
+const gameDevicePicker = document.querySelector("#game-device");
+
+function getDevice(id) {
+  return activeDevices.find(device => device.id === id);
+}
+
+function renderDevicePicker() {
+  const activeIds = new Set(activeDevices.map(device => device.id));
+  devicePicker.replaceChildren(new Option("ADD A SYSTEM...", ""));
+  for (const group of deviceGroups) {
+    const available = group.devices.filter(device => !activeIds.has(device.id));
+    if (!available.length) continue;
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = group.manufacturer;
+    for (const device of available) {
+      optgroup.append(new Option(device.name, device.id));
+    }
+    devicePicker.append(optgroup);
+  }
+  devicePicker.value = "";
+  addDeviceButton.disabled = true;
+}
+
+function renderGameDevicePicker(preferredDeviceId) {
+  gameDevicePicker.replaceChildren();
+  for (const device of activeDevices) {
+    gameDevicePicker.append(new Option(device.name, device.id));
+  }
+  if (preferredDeviceId && getDevice(preferredDeviceId)) {
+    gameDevicePicker.value = preferredDeviceId;
+  }
+}
 
 function makeCase(game, index) {
   const [base, highlight] = game.colors || colors[index % colors.length];
@@ -51,20 +145,90 @@ function makeCase(game, index) {
   return article;
 }
 
-function render(filter = "") {
-  const filtered = games.filter(game => game.title.toLowerCase().includes(filter.toLowerCase()));
-  shelf.replaceChildren(...filtered.map(makeCase));
-  shelf.classList.toggle("compact", compactView);
-  if (!filtered.length) {
+function makeDeviceSection(device, sectionIndex, filter) {
+  const section = document.createElement("section");
+  section.className = "device-section";
+  section.setAttribute("aria-label", `${device.name} game shelf`);
+
+  const matchingGames = games.filter(game =>
+    game.deviceId === device.id && game.title.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  const heading = document.createElement("header");
+  heading.className = "device-heading";
+  const headingMain = document.createElement("div");
+  headingMain.className = "device-heading-main";
+
+  const badge = document.createElement("span");
+  badge.className = "device-mark";
+  badge.textContent = device.badge;
+
+  const titleGroup = document.createElement("div");
+  titleGroup.className = "device-title-group";
+  const manufacturer = document.createElement("p");
+  manufacturer.className = "eyebrow";
+  manufacturer.textContent = device.manufacturer;
+  const title = document.createElement("h2");
+  title.textContent = device.name;
+  titleGroup.append(manufacturer, title);
+  headingMain.append(badge, titleGroup);
+
+  const headingActions = document.createElement("div");
+  headingActions.className = "device-heading-actions";
+  const count = document.createElement("span");
+  count.className = "device-game-count";
+  const total = games.filter(game => game.deviceId === device.id).length;
+  count.textContent = `${String(total).padStart(2, "0")} ${total === 1 ? "GAME" : "GAMES"}`;
+  const addGame = document.createElement("button");
+  addGame.className = "device-add-game";
+  addGame.type = "button";
+  addGame.textContent = "＋ ADD GAME";
+  addGame.addEventListener("click", () => openAddDialog(device.id));
+  headingActions.append(count, addGame);
+  heading.append(headingMain, headingActions);
+
+  const room = document.createElement("div");
+  room.className = "room device-room";
+  room.setAttribute("aria-label", `${device.name} shelf`);
+  room.innerHTML = `
+    <div class="room-glow"></div>
+    <div class="room-label"></div>
+    <div class="shelf-unit">
+      <div class="shelf-top"></div>
+      <div class="games-row" aria-live="polite"></div>
+      <div class="shelf-board"></div>
+      <div class="shelf-shadow"></div>
+    </div>
+    <div class="room-caption"><span></span></div>`;
+  room.querySelector(".room-label").textContent = device.shelfName;
+  room.querySelector(".room-caption span").textContent = String(sectionIndex + 1).padStart(2, "0");
+  room.querySelector(".room-caption").append(document.createTextNode(` — ${device.manufacturer} COLLECTION`));
+
+  const gamesRow = room.querySelector(".games-row");
+  gamesRow.classList.toggle("compact", compactView);
+  if (matchingGames.length) {
+    matchingGames.forEach((game, index) => gamesRow.append(makeCase(game, index)));
+  } else {
     const empty = document.createElement("p");
     empty.className = "empty-state";
-    empty.textContent = "No games found. Try another search.";
-    shelf.append(empty);
+    empty.textContent = filter
+      ? "No matching games on this shelf."
+      : "This shelf is ready for your collection.";
+    gamesRow.append(empty);
   }
+
+  section.append(heading, room);
+  return section;
+}
+
+function render(filter = "") {
+  sectionsContainer.replaceChildren(
+    ...activeDevices.map((device, index) => makeDeviceSection(device, index, filter))
+  );
+  renderDevicePicker();
 }
 
 function openGame(game) {
-  selectedGame = game;
   document.querySelector("#dialog-title").textContent = game.title;
   document.querySelector("#dialog-platform").textContent = game.platform || "YOUR COLLECTION";
   document.querySelector("#dialog-description").textContent = game.description || "A favorite from your personal game collection.";
@@ -77,12 +241,29 @@ function openGame(game) {
   gameDialog.showModal();
 }
 
+function openAddDialog(deviceId) {
+  renderGameDevicePicker(deviceId);
+  addDialog.showModal();
+}
+
 search.addEventListener("input", event => render(event.target.value));
+
 document.querySelector("#view-button").addEventListener("click", () => {
   compactView = !compactView;
   render(search.value);
 });
-document.querySelector("#add-game").addEventListener("click", () => addDialog.showModal());
+
+devicePicker.addEventListener("change", () => {
+  addDeviceButton.disabled = !devicePicker.value;
+});
+
+addDeviceButton.addEventListener("click", () => {
+  const device = deviceCatalogue.get(devicePicker.value);
+  if (!device || getDevice(device.id)) return;
+  activeDevices.push({ ...device });
+  render(search.value);
+});
+
 document.querySelector("#close-dialog").addEventListener("click", () => gameDialog.close());
 document.querySelector("#close-add").addEventListener("click", () => addDialog.close());
 document.querySelector("#about-button").addEventListener("click", () => document.querySelector("#about-dialog").showModal());
@@ -91,19 +272,23 @@ document.querySelector("#close-about").addEventListener("click", () => document.
 document.querySelector("#add-form").addEventListener("submit", event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
-  const title = String(form.get("title")).trim();
-  if (!title) return;
-  const palette = colors[games.length % colors.length];
+  const title = String(form.get("title") || "").trim();
+  const deviceId = String(form.get("deviceId") || "");
+  const device = getDevice(deviceId);
+  if (!title || !device) return;
+
   games.push({
     id: Date.now(),
     title,
     short: title.toUpperCase(),
-    platform: String(form.get("platform") || "YOUR COLLECTION").toUpperCase(),
+    deviceId,
+    platform: device.shelfName,
     year: String(form.get("year") || ""),
     genre: String(form.get("genre") || ""),
     description: "A new addition to your personal game gallery.",
-    colors: palette
+    colors: colors[games.length % colors.length]
   });
+
   event.currentTarget.reset();
   addDialog.close();
   render(search.value);
