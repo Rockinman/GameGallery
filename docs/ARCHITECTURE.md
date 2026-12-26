@@ -30,6 +30,8 @@ Use IndexedDB for persistent records and locally managed artwork. Provide JSON i
 
 A release-age delay is a risk-reduction measure, not proof that a package is benign. Keep dependency review, security alerts, and lockfile integrity checks enabled.
 
+Dependabot's cooldown applies to version-update PRs, not Dependabot security-update PRs. The npm `min-release-age` rule is independent and can still block a security-fix version that is less than three days old. For a reviewed emergency fix, a maintainer can override the rule for one install using `NPM_CONFIG_MIN_RELEASE_AGE=0 npm ci --no-fund`; do not commit that override.
+
 ## Rendering
 
 Start with a polished, fixed-camera gallery. Introduce free camera movement only after shelf layout and case interactions feel good. Evaluate Three.js for 3D objects where it materially improves the experience; use standard DOM elements for menus and details.
