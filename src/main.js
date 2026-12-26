@@ -1,5 +1,6 @@
 import "./style.css";
 import { getArtworkApiKey, saveArtworkApiKey, searchGameArtwork } from "./artwork.js";
+import { loadGalleryState, saveGalleryState } from "./storage.js";
 
 const colors = [
   ["#a85f43", "#e4b17e"], ["#345c70", "#9cb9bd"], ["#6d526f", "#d4a5b8"],
@@ -279,6 +280,7 @@ addDeviceButton.addEventListener("click", () => {
   const device = deviceCatalogue.get(devicePicker.value);
   if (!device || getDevice(device.id)) return;
   activeDevices.push({ ...device });
+  persistState();
   render(search.value);
 });
 
@@ -355,7 +357,7 @@ manualArtworkInput.addEventListener("input", () => {
   }
 });
 
-document.querySelector("#add-form").addEventListener("submit", event => {
+document.querySelector("#add-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const title = String(form.get("title") || "").trim();
@@ -378,9 +380,28 @@ document.querySelector("#add-form").addEventListener("submit", event => {
     artworkGameId: selectedArtwork?.sourceGameId || null
   });
 
+  await persistState();
   event.currentTarget.reset();
   addDialog.close();
   render(search.value);
 });
 
-render();
+async function persistState() {
+  try { await saveGalleryState({ games, activeDevices }); }
+  catch (error) { console.error("Could not save the game collection:", error); window.alert("Your collection could not be saved. Check available browser storage and try again."); }
+}
+
+async function initializeGallery() {
+  try {
+    const saved = await loadGalleryState();
+    if (saved) { games = saved.games; activeDevices = saved.activeDevices; }
+    else await persistState();
+    if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+  } catch (error) {
+    console.error("Could not initialize local collection storage:", error);
+    artworkStatus.textContent = "Browser storage is unavailable. Changes may not persist.";
+  }
+  render();
+}
+
+initializeGallery();
