@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "security:audit": "npm audit --audit-level=high",
     "security:signatures": "npm audit signatures",
-    "security:check": "npm run security:audit && npm run security:signatures"
+    "security:check": "npm run security:audit && npm run security:signatures",
+    "artwork:download:xbox360": "node scripts/download-xbox360-artwork.js"
   },
   "dependencies": {
     "three": "^0.188.0"
