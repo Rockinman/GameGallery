@@ -62,11 +62,35 @@ npm run security:check
 
 ## Artwork lookup
 
-Game Gallery can search TheGamesDB for front-cover artwork when adding a game. To enable it:
+The repository includes a curated list of 100 recognizable Xbox 360 games in `data/xbox-360-top-100.json`. Once the one-time download is run, their front covers are stored in `public/artwork/xbox-360/` and searched locally before any online lookup.
+
+### Download the Xbox 360 starter artwork
+
+1. Obtain a TheGamesDB API key.
+2. From the repository root, set it as an environment variable and run:
+
+```bash
+THEGAMESDB_API_KEY=your_key npm run artwork:download:xbox360
+```
+
+On PowerShell:
+
+```powershell
+$env:THEGAMESDB_API_KEY="your_key"
+npm run artwork:download:xbox360
+```
+
+The script downloads front-cover images, writes a local manifest, and creates `download-report.json` for titles that need manual review. It deliberately requires exact game-title matches to avoid silently attaching the wrong cover. Review the report and inspect the downloaded files before committing them.
+
+**Artwork rights:** TheGamesDB's API specification is published under GPL-3.0, but that does not automatically license game-cover images contributed by publishers or other rights holders. Confirm the applicable image-use terms before committing copyrighted covers to a public repository or publishing them through GitHub Pages.
+
+### Online artwork lookup
+
+Game Gallery can also search TheGamesDB for front-cover artwork when adding a game. To enable online lookup:
 
 1. Create an account at [TheGamesDB](https://thegamesdb.net/).
 2. Request API access from the [TheGamesDB API access forum](https://forums.thegamesdb.net/viewforum.php?f=10) (or use the API access link in the site footer).
-3. Paste the issued API key into the artwork section of the Add Game dialog. The key is stored in this browser's local storage and sent directly to TheGamesDB; it is not a server-side secret and should not be treated as private on a shared device.
+3. Paste the issued API key into the optional artwork key field in the Add Game dialog. The key is stored in this browser's local storage and sent directly to TheGamesDB; it is not a server-side secret and should not be treated as private on a shared device.
 
 Artwork URLs and TheGamesDB game identifiers are attached to each newly added game record in the current session. The current prototype still keeps game records in memory and resets them on page refresh. You can also supply a direct image URL if no matching cover is available. API search has not been verified against a live key in this development change.
 

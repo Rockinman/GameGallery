@@ -57,9 +57,35 @@ function findPlatformId(platforms, deviceId) {
   return entry?.id || null;
 }
 
+let localArtworkManifestPromise;
+
+async function findBundledArtwork(title, deviceId) {
+  if (deviceId !== "xbox-360") return [];
+  if (!localArtworkManifestPromise) {
+    const manifestUrl = `${import.meta.env.BASE_URL}artwork/xbox-360/manifest.json`;
+    localArtworkManifestPromise = fetch(manifestUrl)
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null);
+  }
+  const manifest = await localArtworkManifestPromise;
+  const match = manifest?.games?.find(game => normalize(game.title) === normalize(title));
+  if (!match?.file) return [];
+  return [{
+    title: match.title,
+    releaseDate: match.year ? String(match.year) : "",
+    region: match.region || "Local library",
+    url: `${import.meta.env.BASE_URL}artwork/xbox-360/${encodeURIComponent(match.file)}`,
+    source: "Game Gallery",
+    sourceGameId: match.gameId || null
+  }];
+}
+
 export async function searchGameArtwork({ title, deviceId, apiKey }) {
+  const bundledResults = await findBundledArtwork(title, deviceId);
+  if (bundledResults.length) return bundledResults;
+
   const key = String(apiKey || "").trim();
-  if (!key) throw new Error("Enter a TheGamesDB API key to search for artwork.");
+  if (!key) throw new Error("No bundled cover was found. Enter a TheGamesDB API key for online search, or use an image URL.");
   const platforms = await getPlatforms(key);
   const platformId = findPlatformId(platforms, deviceId);
   if (!platformId) throw new Error("This console could not be matched to a TheGamesDB platform. Use a direct image URL instead.");
