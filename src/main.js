@@ -1,5 +1,5 @@
 import "./style.css";
-import { getArtworkWorkerUrl, saveArtworkWorkerUrl, searchGameArtwork } from "./artwork.js";
+import { getArtworkApiKey, saveArtworkApiKey, searchGameArtwork } from "./artwork.js";
 import { loadGalleryState, saveGalleryState } from "./storage.js";
 
 const colors = [
@@ -95,14 +95,14 @@ const addDeviceButton = document.querySelector("#add-device");
 const gameDialog = document.querySelector("#game-dialog");
 const addDialog = document.querySelector("#add-dialog");
 const gameDevicePicker = document.querySelector("#game-device");
-const artworkWorkerInput = document.querySelector("#artwork-worker-url");
+const artworkKeyInput = document.querySelector("#artwork-api-key");
 const artworkResults = document.querySelector("#artwork-results");
 const artworkStatus = document.querySelector("#artwork-status");
 const artworkTitleInput = document.querySelector("#game-title");
 const manualArtworkInput = document.querySelector("#manual-artwork-url");
 let selectedArtwork = null;
 let artworkSearchToken = 0;
-artworkWorkerInput.value = getArtworkWorkerUrl();
+artworkKeyInput.value = getArtworkApiKey();
 
 function getDevice(id) {
   return activeDevices.find(device => device.id === id);
@@ -289,28 +289,28 @@ document.querySelector("#close-add").addEventListener("click", () => addDialog.c
 document.querySelector("#about-button").addEventListener("click", () => document.querySelector("#about-dialog").showModal());
 document.querySelector("#close-about").addEventListener("click", () => document.querySelector("#about-dialog").close());
 
-artworkWorkerInput.addEventListener("change", () => saveArtworkWorkerUrl(artworkWorkerInput.value));
+artworkKeyInput.addEventListener("change", () => saveArtworkApiKey(artworkKeyInput.value));
 
 document.querySelector("#search-artwork").addEventListener("click", async () => {
   const title = artworkTitleInput.value.trim();
   const deviceId = gameDevicePicker.value;
-  const workerUrl = artworkWorkerInput.value.trim();
+  const apiKey = artworkKeyInput.value.trim();
   if (!title || !deviceId) {
     artworkStatus.textContent = "Enter a title and select a system first.";
     return;
   }
-  if (!workerUrl) {
-    artworkStatus.textContent = "Add your Cloudflare Worker URL to search.";
-    artworkWorkerInput.focus();
+  if (!apiKey) {
+    artworkStatus.textContent = "Add your TheGamesDB API key to search.";
+    artworkKeyInput.focus();
     return;
   }
-  saveArtworkWorkerUrl(workerUrl);
+  saveArtworkApiKey(apiKey);
   const token = ++artworkSearchToken;
   artworkStatus.textContent = "Searching TheGamesDB…";
   artworkResults.replaceChildren();
   selectedArtwork = null;
   try {
-    const results = await searchGameArtwork({ title, deviceId, workerUrl });
+    const results = await searchGameArtwork({ title, deviceId, apiKey });
     if (token !== artworkSearchToken) return;
     if (!results.length) {
       artworkStatus.textContent = "No front covers found. Try another title or paste an image URL below.";
